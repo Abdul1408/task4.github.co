@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Contacts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Saved Contacts</h1>
+
+    <table class="contact-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody id="contactTable"></tbody>
+    </table>
+</div>
+
+<script>
+    // Fetch contacts from backend
+    fetch('/contacts')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load contacts");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const tableBody = document.getElementById("contactTable");
+            tableBody.innerHTML = ""; // Clear before appending
+
+            data.forEach(contact => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${contact.id}</td>
+                    <td>${contact.name}</td>
+                    <td>${contact.email}</td>
+                    <td>${contact.message}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            document.getElementById("contactTable").innerHTML =
+                `<tr><td colspan="4" style="color:red;">${error.message}</td></tr>`;
+        });
+</script>
+
+</body>
+</html>
